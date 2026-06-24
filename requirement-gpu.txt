@@ -8,6 +8,7 @@ ffmpeg-python>=0.2.0
 transformers>=4.36.2
 pydantic>=2.6.0
 protobuf==3.20.3
-onnx>=1.15.0
+# onnx>=1.15.0
 tqdm>=4.66.0
 python-multipart>=0.0.6
+websockets
