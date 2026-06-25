@@ -15,4 +15,8 @@ export VOX_TOKENIZER_DIR=./models/onnx_models
 # export VOX_TOKENIZER_DIR=./models/onnx_models_processed/onnxslim
 export PYTHONPATH=./src
 
+export CUDA_VISIBLE_DEVICES=0
+export OMP_NUM_THREADS=4
+export ONNXRUNTIME_SESSION_OPTIONS_INTRA_OP_NUM_THREADS=4
+
 python -m uvicorn src.server.app_demo:app --host 0.0.0.0 --port 9000

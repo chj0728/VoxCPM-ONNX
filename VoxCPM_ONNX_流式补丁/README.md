@@ -89,3 +89,30 @@ location /ws/tts {
 说明：此补丁无法让 ONNX Runtime 从**单次** `session.run()` 的中间算子吐出数据。
 它利用了当前已有的 `voxcpm_decode_step.onnx` 单步图，在 step 与 step 之间回调；这正是
 VoxCPM 当前导出结构可以实现的最细粒度流式点。
+
+## supervisor 管理
+
+```bash
+# 安装supervisor
+sudo apt-get install supervisor
+
+# 创建supervisor配置文件
+sudo vim /etc/supervisor/conf.d/voxcpm_onnx_server.conf
+
+# 在配置文件中添加以下内容
+[program:voxcpm_onnx_server]
+directory={VoxCPM-ONNX工作目录}
+command=bash -c "source venv/bin/activate && ./run.sh"
+autostart=true
+autorestart=true
+stderr_logfile=/var/log/voxcpm_onnx_server.err.log
+stdout_logfile=/var/log/voxcpm_onnx_server.out.log 
+```
+
+## 重新加载supervisor配置
+
+- `sudo supervisorctl update`: 会重载配置文件，通常用于配置文件变更后。对于新增的程序，会自动启动；对于已移除的程序，会停止。配置未变动的程序默认不受影响。
+
+- `sudo supervisorctl reload`: 会重启 Supervisor 主管的所有程序。
+
+- `sudo supervisorctl status`: 查看管理的所有进程状态
